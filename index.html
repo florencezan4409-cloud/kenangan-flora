@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brankas Kenangan Flora</title>
+    <style>
+        /* --- Dasar & Background --- */
+        body { 
+            font-family: 'Georgia', serif; 
+            background-color: #000; 
+            color: #eee;
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            min-height: 100vh; 
+            margin: 0; 
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Bintang Jatuh */
+        .stars { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; }
+        .star { position: absolute; background-color: #fff; border-radius: 50%; animation: falling linear infinite; }
+        @keyframes falling {
+            0% { transform: translateY(-10vh) translateX(0); opacity: 1; }
+            100% { transform: translateY(100vh) translateX(20vw); opacity: 0; }
+        }
+
+        /* Layar PIN */
+        #login-screen { 
+            text-align: center; 
+            background: rgba(0, 0, 0, 0.8); 
+            backdrop-filter: blur(10px); 
+            padding: 40px; 
+            border-radius: 20px; 
+            box-shadow: 0 15px 35px rgba(255,255,255,0.1); 
+            z-index: 10;
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: opacity 0.8s ease;
+        }
+        
+        input { 
+            padding: 12px; font-size: 20px; width: 120px; text-align: center; 
+            border: 2px solid #555; border-radius: 10px; letter-spacing: 5px;
+            background-color: #333; color: #eee; outline: none;
+        }
+
+        .btn-unlock { 
+            padding: 12px 25px; cursor: pointer; background-color: #007bff; 
+            color: white; border: none; border-radius: 10px; margin-top: 15px;
+        }
+
+        /* Konten Utama */
+        #content { 
+            display: none; 
+            width: 90%; 
+            max-width: 500px; 
+            text-align: center;
+            opacity: 0; 
+            transition: opacity 1.5s ease-in-out; 
+        }
+
+        .polaroid-container {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 450px;
+            margin-top: 20px;
+        }
+
+        /* Polaroid Slide */
+        .polaroid {
+            display: none; 
+            background: white; 
+            padding: 15px 15px 35px 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            width: fit-content;
+        }
+
+        .polaroid.active { 
+            display: block; 
+            animation: fadeIn 0.6s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .polaroid img { width: 280px; height: 280px; object-fit: cover; border: 1px solid #ddd; }
+        .polaroid-text { padding: 15px; max-width: 280px; color: #333; }
+        .polaroid-text h3 { margin: 5px 0; font-family: 'Brush Script MT', cursive; font-size: 26px; }
+        .polaroid-text p { color: #555; font-size: 14px; line-height: 1.4; }
+
+        /* Navigasi (Hanya di dalam #content) */
+        .nav-buttons {
+            margin-top: 25px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .btn-nav {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid white;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-nav:hover { background: white; color: black; }
+
+        .show-content { opacity: 1 !important; }
+    </style>
+</head>
+<body>
+
+    <div class="stars" id="star-background"></div>
+
+    <div id="login-screen">
+        <h2>🔒 Brankas Rahasia</h2>
+        <input type="password" id="pinInput" placeholder="****" maxlength="4">
+        <br>
+        <button class="btn-unlock" onclick="checkPin()">Buka Kenangan</button>
+        <p id="error-msg" style="color: red; display: none; margin-top: 10px;">PIN Salah!</p>
+    </div>
+
+    <div id="content">
+        <h1>✨ Stardust Memories ✨</h1>
+
+        <div class="polaroid-container">
+            <div class="polaroid active"><img src="foto1.jpg.jpeg"><div class="polaroid-text"><h3>About me</h3><p>Ga perlu perkenalan juga orang lain tau siapa aku.</p></div></div>
+            <div class="polaroid"><img src="foto2.jpg.jpeg"><div class="polaroid-text"><h3>Hadir dengan Tulus</h3><p>Aku dikenal sebagai sosok yang rendah hati, ramah, dan mudah membangun kedekatan dengan orang baru.</p></div></div>
+            <div class="polaroid"><img src="foto3.jpg.jpeg"><div class="polaroid-text"><h3>Apa Adanya bukan Adanya Apa</h3><p>Aku? aku sosok yang unik, ceplas-ceplos, selalu mengundang tawa, meski sesekali nyinyirannya  terasa pedas.</p></div></div>
+            <div class="polaroid"><img src="foto4.jpg.jpeg"><div class="polaroid-text"><h3>Alami</h3><p>Setiap melawak, selalu ada kata spontan yang keluar, sampai orang lain pun kalah saing sama aku.</p></div></div>
+            <div class="polaroid"><img src="foto5.jpg.jpeg"><div class="polaroid-text"><h3>Di bawah Langit</h3><p>Jujur saja, aku sebenarnya sudah keren, hanya saja sering merasa insecure dan kurang sadar bahwa banyak orang yang menyukaiku.</p></div></div>
+            <div class="polaroid"><img src="foto6.jpg.jpeg"><div class="polaroid-text"><h3>Cahaya Bulan</h3><p>Cantiknya? gausah ditanya boy, cakepnya nya tu nyakep banget, walau kelakuannya kadang bikin keliatan kumel</p></div></div>
+            <div class="polaroid"><img src="foto7.jpg.jpeg"><div class="polaroid-text"><h3>Tak melihat Sayap</h3><p>Ada satu foto hasil jepretan yang sempurna banget aja cocok dipajang di museum.</p></div></div>
+            <div class="polaroid"><img src="foto8.jpg.jpeg"><div class="polaroid-text"><h3>Warna</h3><p>Ada sisi dalam diriku yang penuh warna dan kadang berantakan, tapi justru itu  yang membuatku istimewa.</p></div></div>
+            <div class="polaroid"><img src="foto9.jpg.jpeg"><div class="polaroid-text"><h3>Bintang Jatuh</h3><p>Aku bukan yang paling percaya diri, tapi aku terus mencoba berdamai dengan kekuranganku.</p></div></div>
+            <div class="polaroid"><img src="foto10.jpg.jpeg"><div class="polaroid-text"><h3>Irama yang Kutemukan</h3><p>Dalam semestaku sendiri, aku belajar menjadi melodi dan harmoni bagi diriku.</p></div></div>
+            <div class="polaroid"><img src="foto11.jpg.jpeg"><div class="polaroid-text"><h3>Rumah Sederhana</h3><p>Aku adalah rumah bagi diriku sendiri.</p></div></div>
+            <div class="polaroid"><img src="foto12.jpg.jpeg"><div class="polaroid-text"><h3>Cahaya Jauh</h3><p>Bahkan kenangan yang sudah lama pun tetap bersinar terang seperti bintang jauh.</p></div></div>
+            <div class="polaroid"><img src="foto13.jpg.jpeg"><div class="polaroid-text"><h3>Misteri Galaksi</h3><p>Aku menyimpan banyak cerita di balik tawa.</p></div></div>
+            <div class="polaroid"><img src="foto14.jpg.jpeg"><div class="polaroid-text"><h3>Titik Balik</h3><p>Aku memilih bertahan, dan itu cukup berarti.</p></div></div>
+            <div class="polaroid"><img src="foto15.jpg.jpeg"><div class="polaroid-text"><h3>Tak Berujung</h3><p>Aku mungkin belum sepenuhnya yakin, tapi aku sedang menuju versi diriku yang lebih baik.</p></div></div>
+            <div class="polaroid"><img src="foto16.jpg.jpeg"><div class="polaroid-text"><h3>Aku dan Rasa Syukur</h3><p>Aku belajar untuk tetap bersyukur pada diriku sendiri, apapun keadaan yang sedang kujalani.</p></div></div>
+            <div class="polaroid"><img src="foto17.jpg.jpeg"><div class="polaroid-text"><h3>Proses bernama Aku</h3><p>Dan aku adalah seseorang yang sedang berjalan, mencari tempat terbaik untuk menjadi diri sendiri.</p></div></div>
+        </div>
+
+        <div class="nav-buttons">
+            <button class="btn-nav" onclick="moveSlide(-1)">❮ Prev</button>
+            <span id="slide-num">1 / 17</span>
+            <button class="btn-nav" onclick="moveSlide(1)">Next ❯</button>
+        </div>
+    </div>
+
+    <script>
+        // Animasi Bintang Jatuh
+        const starBG = document.getElementById('star-background');
+        for (let i = 0; i < 40; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.width = star.style.height = `${Math.random()*3}px`;
+            star.style.left = `${Math.random()*100}%`;
+            star.style.top = `-${Math.random()*20}%`;
+            star.style.animationDuration = `${Math.random()*3+2}s`;
+            star.style.animationDelay = `${Math.random()*5}s`;
+            starBG.appendChild(star);
+        }
+
+        // Kontrol Slide
+        let currentIdx = 0;
+        const slides = document.getElementsByClassName('polaroid');
+        function moveSlide(n) {
+            slides[currentIdx].classList.remove('active');
+            currentIdx = (currentIdx + n + slides.length) % slides.length;
+            slides[currentIdx].classList.add('active');
+            document.getElementById('slide-num').innerText = `${currentIdx + 1} / ${slides.length}`;
+        }
+
+        // Logika PIN
+        function checkPin() {
+            if (document.getElementById('pinInput').value === "0409") {
+                document.getElementById('login-screen').style.opacity = "0";
+                setTimeout(() => {
+                    document.getElementById('login-screen').style.display = 'none';
+                    document.getElementById('content').style.display = 'block';
+                    setTimeout(() => document.getElementById('content').classList.add('show-content'), 50);
+                }, 800);
+            } else { document.getElementById('error-msg').style.display = 'block'; }
+        }
+    </script>
+</body>
+</html>
+<div class="polaroid">
+    <div class="polaroid-text" style="text-align: center; padding: 40px 20px;">
+        <h3 style="font-size: 30px;">The End?</h3>
+        <p>Bukan akhir, hanya istirahat sejenak untuk menulis cerita baru. <br><br> 🤍 <b>Flora</b></p>
+    </div>
+</div>
